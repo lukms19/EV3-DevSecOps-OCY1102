@@ -24,12 +24,13 @@ pipeline {
                 bat "docker stop %CONTAINER_NAME% 2>nul || exit /b 0"
                 bat "docker rm %CONTAINER_NAME% 2>nul || exit /b 0"
                 bat "docker run -d --name %CONTAINER_NAME% -p 5000:5000 %IMAGE_NAME%:latest"
+                bat "timeout /t 5 /nobreak > nul"
             }
         }
 
         stage('4. Seguridad OWASP ZAP') {
             steps {
-                bat "docker run --rm -v \"%CD%\":/zap/wrk/:rw ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://host.docker.internal:5000 -r zap_report.html || exit /b 0"
+                bat 'docker run --rm -v "%WORKSPACE%:/zap/wrk/:rw" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://host.docker.internal:5000 -r zap_report.html || exit /b 0'
             }
         }
     }
