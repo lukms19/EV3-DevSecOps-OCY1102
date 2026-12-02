@@ -24,7 +24,7 @@ pipeline {
                 bat "docker stop %CONTAINER_NAME% 2>nul || exit /b 0"
                 bat "docker rm %CONTAINER_NAME% 2>nul || exit /b 0"
                 bat "docker run -d --name %CONTAINER_NAME% -p 5000:5000 %IMAGE_NAME%:latest"
-                bat "timeout /t 5 /nobreak > nul"
+                bat "ping -n 6 127.0.0.1 > nul"
             }
         }
 
